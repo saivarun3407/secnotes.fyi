@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 274 research</span>
+ <span class="metric-rest" id="metricRest">/ 278 research</span>
  </div>
  </div>
 
@@ -5194,6 +5194,66 @@ const CARDS = [
   "sourceLabel": "Invictus Incident Response, Dec 9, 2026",
   "date": "2026-12",
   "practice": "After a workstation compromise, inventory and revoke every credential the machine held, including credentials stored in AI tool files, and trace related credentials into connected services."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-23-google-anacron-backdoor",
+  "kindLabel": "Practitioner write-up",
+  "title": "#281 A security-feature patch can hide a backdoor",
+  "headline": "A security-feature patch can hide a backdoor",
+  "body": "During an audit of Debian packages, Google Security found a backdoor in upstream anacron, a job scheduler, affecting versions 2.3-46 through 2.3-53. It was added in a commit that introduced hash checking for anacron files, fixing a bug reported by the same commit author. The backdoor allowed an attacker to run one specific file as root and hid the associated job from log messages. Google confirmed in local tests that the backdoor works, but it doesn't know what the original payload was.",
+  "url": "https://seclists.org/oss-sec/2026/q4/1312",
+  "sourceLabel": "Charlie Schaezlein, Google Security, Dec 23, 2026",
+  "date": "2026-12",
+  "practice": "Review every part of a security patch for behavior unrelated to its stated purpose, and pay particular attention to changes that hide activity from logs."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-11-25-specterops-beyond-branch-protection",
+  "kindLabel": "Practitioner write-up",
+  "title": "#282 Branch protection is not repository protection",
+  "headline": "Branch protection is not repository protection",
+  "body": "Jared Atkinson uses SpecterOps' fictional test enterprise to show how compromising one GitHub identity can lead to cloud access. In that example, the organization's default permission gave members write access, so more people could write to repositories than a review of individual repository roles would show. Repository-level secrets and cloud trust configured for an entire repository aren't inherently limited to protected branches. In another example, development, staging and production branches all authenticated as the same Entra application, so separating those environments depended on developers following a convention. Atkinson stresses that this illustrates similar risks and doesn't describe the specifics of the 1Password incident.",
+  "url": "https://specterops.io/blog/2026/11/25/beyond-branch-protection-understanding-github-attack-paths/",
+  "sourceLabel": "Jared Atkinson, SpecterOps, Nov 25, 2026",
+  "date": "2026-11",
+  "practice": "Audit effective GitHub permissions, restrict cloud trust to protected branches or environments, and give each environment a separate cloud identity with only the permissions it needs."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-08-specterops-vault-attack-paths",
+  "kindLabel": "Project",
+  "title": "#283 Review Vault by what a path unlocks, not by its capability",
+  "headline": "Review Vault by what a path unlocks, not by its capability",
+  "body": "HashiCorp Vault policies grant capabilities such as read and update on API paths, but the same capability can have very different effects depending on the path. It might return a stored secret, generate database credentials, issue a certificate, sign an SSH key or decrypt data. SpecterOps built an OpenHound extension that maps Vault configuration into BloodHound graphs showing who can reach sensitive resources. The collector doesn't read stored secret values or perform those sensitive operations, and it records uncertainty when data is missing. SpecterOps still recommends treating the resulting graph as sensitive.",
+  "url": "https://specterops.io/blog/2026/12/08/introducing-attack-path-management-for-hashicorp-vault/",
+  "sourceLabel": "Valdemar Carøe, SpecterOps, Dec 8, 2026",
+  "date": "2026-12",
+  "practice": "List the resources you care most about in Vault, such as certificate issuers, signing keys and production database roles, and determine which identities can reach each one. Record gaps in your audit data as unknown."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-31-stepsecurity-malicious-mcp-packages",
+  "kindLabel": "Practitioner write-up",
+  "title": "#284 Include MCP caches in supply-chain incident checks",
+  "headline": "Include MCP caches in supply-chain incident checks",
+  "body": "Between Dec 29 and 31, 2026, two separate campaigns published 23 malicious packages on PyPI and npm that posed as MCP servers, the plugins AI coding agents run with the developer's permissions. Both targeted crypto wallets, and one also stole developer secrets. The other copied legitimate MCP servers; on npm, adding an import started a bundled downloader when the server launched, without an install script. The registries removed the packages, but StepSecurity notes that this doesn't clean machines where they were already installed. Its investigation guidance includes checking the caches created by uvx and npx and the configuration files of MCP clients.",
+  "url": "https://www.stepsecurity.io/blog/malicious-mcp-packages-pypi-two-wallet-stealer-campaigns",
+  "sourceLabel": "Sai Likhith, StepSecurity, Dec 31, 2026",
+  "date": "2026-12",
+  "practice": "Inventory the MCP servers developers run, allow only reviewed ones, and include package-runner caches and MCP client configurations when checking for malicious packages."
  }
 ];
 
