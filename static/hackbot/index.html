@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 257 cards</span>
+ <span class="metric-rest" id="metricRest">/ 260 cards</span>
  </div>
  </div>
 
@@ -4007,6 +4007,23 @@ const CARDS = [
  {
   "mode": "research",
   "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h241-specterops-sage-mythic",
+  "kindLabel": "Open-source agent",
+  "title": "Keep the operator in charge and the memory outside the model",
+  "body": "Sage is SpecterOps' open-source AI assistant for authorized security assessments, built into Mythic. A supervisor directs six specialist agents. Its default mode is read-only conversation. In supervised mode, every guarded action waits for an approval card, with default-deny approval, and the proposed action is checked against Mythic's command schema. An experimental autonomous mode skips per-action approval; it requires BloodHound, and its author says to keep it to labs. Sage stores memory outside the model in BloodHound and an Engagement State Ledger, which records a gain as achieved only when evidence supports it. A step limit stops runaway sessions. Sage is beta software.",
+  "steal": "Start in read-only mode, show the exact prepared action on each approval card, and keep a shared ledger of verified findings with links to the evidence.",
+  "url": "https://specterops.io/blog/2026/11/10/sage-ai-for-assumed-breach-operations-built-into-mythic/",
+  "sourceLabel": "Russel Van Tuyl, SpecterOps (Nov 10, 2026)",
+  "date": "2026-11",
+  "level": "Intermediate",
+  "topic": "Open-source agent",
+  "headline": "Keep the operator in charge and the memory outside the model"
+ },
+ {
+  "mode": "research",
+  "day": null,
   "category": "Hackbot",
   "kind": "post",
   "kindLabel": "Case study",
@@ -5500,6 +5517,40 @@ const CARDS = [
   "level": "Advanced",
   "topic": "Concepts",
   "headline": "An agent's behavior can reveal its model and harness"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h242-trustlens-counterfactual-audit",
+  "kindLabel": "Evaluation",
+  "title": "Check that the agent's verdict actually tracks the bug",
+  "body": "TrustLens audits read-only vulnerability-detection agents on pairs of vulnerable and patched programs. It logs the code they read and locates their findings to separate responses to the defect that an official fix removed from alarms about other code. The authors audited 14 models. With few tool calls and truncated outputs, none of ten systems responded detectably. With an extended protocol allowing more tool calls and located findings, some systems responded to the original defect, while others did not. The confidence the agents expressed barely signaled errors.",
+  "steal": "Run the detector on vulnerable and patched versions, check whether its findings at the fixed location change, and record the tool budget, scoring level and type of input, because each can change the conclusion.",
+  "url": "https://arxiv.org/abs/2612.43901",
+  "sourceLabel": "Gaoyuan Du et al., University of Tennessee, arXiv:2612.43901 (Dec 27, 2026)",
+  "date": "2026-12",
+  "level": "Advanced",
+  "topic": "Evaluation",
+  "headline": "Check that the agent's verdict actually tracks the bug"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h243-tool-repair-benchmark-scores",
+  "kindLabel": "Evaluation",
+  "title": "An unchanged benchmark score can hide a changed tool",
+  "body": "Some tool-calling benchmarks grade an agent by running its calls and a set of reference calls through the same simulated tools and comparing the results. If a tool is broken, both can fail in the same way, so the results match and the agent passes. Charles Xiao replayed recorded calls before and after repairing tools, keeping the calls fixed. On the Berkeley Function Calling Leaderboard (BFCL), adding missing flight routes corrected 40 bookings, yet scores stayed the same for 38 of them. This study covers general agent benchmarks. Its replays cover few independent repairs, and the models weren't rerun to see how they would react to different tool responses.",
+  "steal": "Inspect the actual resulting state when scoring tests, and rerun the reference calls and inspect affected records after repairing a tool, even if the scores don't change.",
+  "url": "https://arxiv.org/abs/2612.44186",
+  "sourceLabel": "Charles Xiao, arXiv:2612.44186 (Dec 28, 2026)",
+  "date": "2026-12",
+  "level": "Advanced",
+  "topic": "Evaluation",
+  "headline": "An unchanged benchmark score can hide a changed tool"
  }
 ];
 
