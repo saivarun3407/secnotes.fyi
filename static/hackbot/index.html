@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 260 cards</span>
+ <span class="metric-rest" id="metricRest">/ 261 cards</span>
  </div>
  </div>
 
@@ -4020,6 +4020,23 @@ const CARDS = [
   "level": "Intermediate",
   "topic": "Open-source agent",
   "headline": "Keep the operator in charge and the memory outside the model"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h244-jrobineau-protected-fix-verification",
+  "kindLabel": "Verification",
+  "title": "Don't let a fix change the test that proves it",
+  "body": "Building on Trail of Bits' patching playbook, Jules Robineau wrote a short script that compares a commit containing a reproduction test with a later commit containing a fix. The reproduction must fail before the fix, the same test and the whole test suite must pass after it, and the fix must change neither the reproduction test nor the script that judges it. He recommends running the judging script from the branch the pull request targets. In his lab, the script refused six of eight bad fixes. It missed one incomplete fix and one that produced a fake passing result. He used hand-built fixes and didn't measure any agent.",
+  "steal": "Keep the reproduction test and the verification script outside the control of the agent writing a fix, and still have a person review the result.",
+  "url": "https://jrobineau.com/en/blog/2026-12-29-agents-patch-another-check-proves-the-fix.html",
+  "sourceLabel": "Jules Robineau (Dec 29, 2026)",
+  "date": "2026-12",
+  "level": "Intermediate",
+  "topic": "Verification",
+  "headline": "Don't let a fix change the test that proves it"
  },
  {
   "mode": "research",
